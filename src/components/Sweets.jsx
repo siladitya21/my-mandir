@@ -1,10 +1,10 @@
 import { SWEETS } from '../data/sweets'
 
 // Each sweet is drawn around (0, 0), about 40 units across.
-// the offerings are pictures (src/assets/sweets/<id>.png); one without a picture is drawn in code
-const sweetPics = import.meta.glob('../assets/sweets/*.png', { eager: true, query: '?url', import: 'default' })
+// the offerings are pictures (src/assets/sweets/<id>.webp); one without a picture is drawn in code
+const sweetPics = import.meta.glob('../assets/sweets/*.webp', { eager: true, query: '?url', import: 'default' })
 export function SweetIcon({ id }) {
-  const pic = sweetPics[`../assets/sweets/${id}.png`]
+  const pic = sweetPics[`../assets/sweets/${id}.webp`]
   if (pic) return <image href={pic} x="-22" y="-22" width="44" height="44" preserveAspectRatio="xMidYMid meet" />
   switch (id) {
     case 'rasgulla':

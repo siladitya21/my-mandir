@@ -3,7 +3,7 @@ import Flame, { FlameDefs } from './Flame'
 import { DOOR_DECOR } from '../data/doorDecor'
 import mainDoorImg from '../assets/palace/door-main.jpg'
 
-// Optional: drop a green louvered room door in src/assets/palace/ named door-room.jpg (or .png/.webp)
+// Optional: drop a green louvered room door in src/assets/palace/ named door-room.jpg (or .webp/.webp)
 const roomFiles = import.meta.glob('../assets/palace/door-room.{jpg,png,webp}', { eager: true, query: '?url', import: 'default' })
 const roomDoorImg = Object.values(roomFiles)[0]
 
@@ -18,9 +18,9 @@ const DOORS = {
 }
 
 
-// the door decorations are pictures (src/assets/door/*.png); anything without one is drawn in code
-const doorPics = import.meta.glob('../assets/door/*.png', { eager: true, query: '?url', import: 'default' })
-export const pic = (name) => doorPics[`../assets/door/${name}.png`]
+// the door decorations are pictures (src/assets/door/*.webp); anything without one is drawn in code
+const doorPics = import.meta.glob('../assets/door/*.webp', { eager: true, query: '?url', import: 'default' })
+export const pic = (name) => doorPics[`../assets/door/${name}.webp`]
 const medallionOf = (type, glyph) => pic(`m-${type === 'glyph' ? (glyph === 'ऐं' ? 'aim' : '') : type}`)
 const hueOf = (hex) => {
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)

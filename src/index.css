@@ -408,3 +408,8 @@ button:focus-visible, [role="button"]:focus-visible { box-shadow: 0 0 0 7px rgba
 .rotate-icon { animation: rotateHint 2.4s ease-in-out infinite; }
 @keyframes rotateHint { 0%, 25% { transform: rotate(0deg); } 65%, 100% { transform: rotate(-90deg); } }
 @media (prefers-reduced-motion: reduce) { .rotate-icon { animation: none; } }
+
+/* lighter rendering on touch phones/tablets: no live background blur on panels */
+@media (pointer: coarse) {
+  .plaque, .head { backdrop-filter: none; background: rgba(14,8,40,.78); }
+}

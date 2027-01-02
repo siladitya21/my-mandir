@@ -1,6 +1,6 @@
 import { getGod } from '../engine/adminConfig'
 
-// optional portrait of each god, named by id (jagannath.png, shiva.jpg ...) in src/assets/deities/
+// optional portrait of each god, named by id (jagannath.webp, shiva.jpg ...) in src/assets/deities/
 const portraits = import.meta.glob('../assets/deities/*.{png,jpg,jpeg,webp}', { eager: true, query: '?url', import: 'default' })
 
 /** The built-in portrait file of a god, if there is one. */

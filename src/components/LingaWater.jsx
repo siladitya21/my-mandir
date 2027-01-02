@@ -4,16 +4,16 @@
 // into a marble catch-tray on the plinth and from its spout into the marble basin on the dais, with ripples where they land.
 // The clay image sits in a box of 410 x 325.8 at (600, 388.2) (see BOX in RoomInside). Points are written in the pixels of
 // the ORIGINAL picture (1402 x 1122) and converted by X() and Y(): the cut-out starts at (29, 42) of it.
-import potImg from '../assets/props/hangingpot.png'
-import trayImg from '../assets/props/tray.png'
-import basinImg from '../assets/props/basin.png'
-import streamTile from '../assets/props/water/stream_tile.png'
-import sheetImg from '../assets/props/water/sheet.png'
-import dropRound from '../assets/props/water/drop1.png'
-import dropTear from '../assets/props/water/drop2.png'
-import rip1 from '../assets/props/water/r1.png'
-import rip3 from '../assets/props/water/r3.png'
-import rip5 from '../assets/props/water/r5.png'
+import potImg from '../assets/props/hangingpot.webp'
+import trayImg from '../assets/props/tray.webp'
+import basinImg from '../assets/props/basin.webp'
+import streamTile from '../assets/props/water/stream_tile.webp'
+import sheetImg from '../assets/props/water/sheet.webp'
+import dropRound from '../assets/props/water/drop1.webp'
+import dropTear from '../assets/props/water/drop2.webp'
+import rip1 from '../assets/props/water/r1.webp'
+import rip3 from '../assets/props/water/r3.webp'
+import rip5 from '../assets/props/water/r5.webp'
 
 const STREAM_R = 1250 / 119 // height / width of the stream tile
 const SHEET_R = 1983 / 748

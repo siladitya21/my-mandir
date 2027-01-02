@@ -3,12 +3,12 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { DEFAULT_LOOK } from '../data/pujariLooks'
 import { faceOf } from '../data/pujariFaces'
 import { NOTES, moneyPic } from './DakshinaAsk'
-import dhoopImg from '../assets/dhoop.png'
-import tableImg from '../assets/table.png'
-import hundiImg from '../assets/hundi.png'
-import trayImg from '../assets/tray.png'
-import lampImg from '../assets/lamp.png'
-import bellImg from '../assets/bell.png'
+import dhoopImg from '../assets/dhoop.webp'
+import tableImg from '../assets/table.webp'
+import hundiImg from '../assets/hundi.webp'
+import trayImg from '../assets/tray.webp'
+import lampImg from '../assets/lamp.webp'
+import bellImg from '../assets/bell.webp'
 import { SweetIcon } from './Sweets'
 
 // Offerings for the sanctum hall: flowers, dhoop, mantra and the pujari's aarti.
@@ -303,10 +303,10 @@ let pool = null
 export const setFlowerSet = (godId) => { const kinds = kindsFor(godId); pool = kinds ? [...new Map(kinds.map((k) => [k.t + (k.c1 || ''), k])).values()] : null }
 const HAND_COLOUR = { hibiscus: '#d9111f', durva: '#4f9a3a', bilva: '#3f8a2c', marigold: '#ff9a1f', jasmine: '#fffaf0', lotus: '#f6a6c4', tulsi: '#3a7328', dayana: '#8fae7a', marua: '#6c9a52', champa: '#fff2c4', tagara: '#fffdf6', kadamba: '#f6b42a', shiuli: '#fffefb', dhatura: '#fffdf8', akanda: '#e6dcf4', aparajita: '#2a4fd2' }
 
-// the flowers are pictures (src/assets/flowers/<key>.png); a kind without a picture is drawn in code
-const flowerPics = import.meta.glob('../assets/flowers/*.png', { eager: true, query: '?url', import: 'default' })
+// the flowers are pictures (src/assets/flowers/<key>.webp); a kind without a picture is drawn in code
+const flowerPics = import.meta.glob('../assets/flowers/*.webp', { eager: true, query: '?url', import: 'default' })
 const bloom = (k, r) => {
-  const pic = flowerPics[`../assets/flowers/${keyOfKind(k)}.png`]
+  const pic = flowerPics[`../assets/flowers/${keyOfKind(k)}.webp`]
   if (pic) {
     const sz = r * 2.3
     return <image href={pic} x={-sz / 2} y={-sz / 2} width={sz} height={sz} preserveAspectRatio="xMidYMid meet" />
@@ -976,7 +976,7 @@ export function Heap({ s = 1 }) {
  */
 // the brass plate seen from four angles (src/assets/plates): low = on a table or the floor, mid = held up facing you,
 // side = held edge-on, foot = standing on its own foot. w: drawn width; h: drawn height; cy: where the inside of the plate lies (fraction from the top)
-const plateFiles = import.meta.glob('../assets/plates/*.png', { eager: true, query: '?url', import: 'default' })
+const plateFiles = import.meta.glob('../assets/plates/*.webp', { eager: true, query: '?url', import: 'default' })
 const PLATE_VIEWS = {
   low: { w: 98, h: 41, cy: 0.45 },
   mid: { w: 84, h: 57.5, cy: 0.47 },
@@ -987,7 +987,7 @@ const PLATE_VIEWS = {
 function plateBase(view) {
   const v = PLATE_VIEWS[view] || PLATE_VIEWS.low
   const top = 9 - v.h
-  return { v, top, sit: top + v.cy * v.h, img: <image href={plateFiles[`../assets/plates/${view in PLATE_VIEWS ? view : 'low'}.png`]} x={-v.w / 2} y={top} width={v.w} height={v.h} preserveAspectRatio="none" /> }
+  return { v, top, sit: top + v.cy * v.h, img: <image href={plateFiles[`../assets/plates/${view in PLATE_VIEWS ? view : 'low'}.webp`]} x={-v.w / 2} y={top} width={v.w} height={v.h} preserveAspectRatio="none" /> }
 }
 export function SweetsPlate({ items = [], sx = 0, view = 'low' }) {
   const { v, sit, img } = plateBase(view)

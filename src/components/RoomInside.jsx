@@ -13,9 +13,9 @@ import useMoney from '../hooks/useMoney'
 import useAdminConfig from '../hooks/useAdminConfig'
 import { portraitOf } from '../data/portraits'
 import { maxOfferings, loadOfferings, msUntilReset, periodId, saveOfferings } from '../engine/offeringStore'
-// the hanging bells and chandeliers are separate transparent pictures (src/assets/props/room/<id>.png); replace a file to change one
-const swayPics = import.meta.glob('../assets/props/room/*.png', { eager: true, query: '?url', import: 'default' })
-const swayPic = (id) => swayPics[`../assets/props/room/${id}.png`]
+// the hanging bells and chandeliers are separate transparent pictures (src/assets/props/room/<id>.webp); replace a file to change one
+const swayPics = import.meta.glob('../assets/props/room/*.webp', { eager: true, query: '?url', import: 'default' })
+const swayPic = (id) => swayPics[`../assets/props/room/${id}.webp`]
 const SWAY_BOX = {"bellL": [461.95, 0, 96.09, 312.67], "bellR": [1113.95, 0, 96.09, 312.67], "big": [744.1, 98.67, 187.5, 204], "smallL": [515.07, 155.33, 100.16, 218.67], "smallR": [1058.37, 155.33, 100.16, 218.67]} // where each picture sits in the hall: x, y, width, height
 import roomClean from '../assets/palace/room-inside-clean.jpg'
 const wxPics = import.meta.glob('../assets/weather/*.jpg', { eager: true, query: '?url', import: 'default' })
@@ -24,8 +24,8 @@ const WX_IDS = ['clear', 'partly', 'overcast', 'rain', 'monsoon', 'storm']
 const GLASS = [[34, 426, 36, 254], [229, 476, 16, 194], [462, 465, 105, 200], [1104, 465, 104, 200], [1428, 476, 18, 194], [1601, 426, 37, 254]]
 import roomOpen from '../assets/palace/room-inside-open.jpg'
 import FlameShape, { FlameDefs } from './Flame'
-import standL from '../assets/props/room/standL.png'
-import standR from '../assets/props/room/standR.png'
+import standL from '../assets/props/room/standL.webp'
+import standR from '../assets/props/room/standR.webp'
 import { SWAY } from '../data/roomSway'
 import LingaWater, { LingaPot } from './LingaWater'
 

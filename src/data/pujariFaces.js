@@ -1,9 +1,9 @@
-// The pujari's head: ten cartoon men (src/assets/pujaris/p01-front-fair.png ... p10-back-fair.png), one for each pujari of data/pujaris.js.
+// The pujari's head: ten cartoon men (src/assets/pujaris/p01-front-fair.webp ... p10-back-fair.webp), one for each pujari of data/pujaris.js.
 // Each has a front view (he looks at you), a side view (turned toward the gods; drawn facing left, flipped when used) and a back view,
 // in four skin tones (warm | fair | dusky | peach) so it matches the skin of his arms and chest.
 import { pujariOf } from './pujaris'
 
-const files = import.meta.glob('../assets/pujaris/*.png', { eager: true, query: '?url', import: 'default' })
+const files = import.meta.glob('../assets/pujaris/*.webp', { eager: true, query: '?url', import: 'default' })
 
 const BALD = new Set([4, 10]) // no hair on top: a shikha can be drawn
 // width / height of each picture; for the front view also where the skin of the forehead starts and where the brows are (fractions of the height, 0 = top)
@@ -16,7 +16,7 @@ const TONE = { '#d39b69': 'warm', '#ecc290': 'fair', '#a8703f': 'dusky' }
 export function headOf(n, skin) {
   const g = GEO[n]
   if (!g) return undefined
-  const f = (view) => files[`../assets/pujaris/p${String(n).padStart(2, '0')}-${view}-${TONE[skin?.[2]] || 'peach'}.png`]
+  const f = (view) => files[`../assets/pujaris/p${String(n).padStart(2, '0')}-${view}-${TONE[skin?.[2]] || 'peach'}.webp`]
   const url = f('front')
   return url ? { url, side: f('side'), back: f('back'), bald: BALD.has(n), ...g, sideAr: g.sideAr } : undefined
 }

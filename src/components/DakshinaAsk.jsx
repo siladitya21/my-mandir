@@ -3,9 +3,9 @@ import { useState } from 'react'
 import useMoney from '../hooks/useMoney'
 import { showMoney } from '../engine/account'
 
-// the coins and notes are pictures (src/assets/money/coin1.png, note10.png ...)
-const moneyPics = import.meta.glob('../assets/money/*.png', { eager: true, query: '?url', import: 'default' })
-export const moneyPic = (name) => moneyPics[`../assets/money/${name}.png`]
+// the coins and notes are pictures (src/assets/money/coin1.webp, note10.webp ...)
+const moneyPics = import.meta.glob('../assets/money/*.webp', { eager: true, query: '?url', import: 'default' })
+export const moneyPic = (name) => moneyPics[`../assets/money/${name}.webp`]
 
 // Indian currency the devotee can give as dakshina. The one-rupee coin is compulsory, as the pujari will not leave without it.
 export const NOTES = [
