@@ -401,3 +401,10 @@ button:focus-visible, [role="button"]:focus-visible { box-shadow: 0 0 0 7px rgba
 .keyhints span { display: inline-flex; align-items: center; gap: 6px; }
 .keyhints i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 [data-tv="1"] .keyhints { font-size: 18px; bottom: 90px; }
+
+/* phones and small tablets held upright: ask for landscape (components/RotatePrompt.jsx) */
+.rotate-prompt { display: none; }
+@media (orientation: portrait) and (pointer: coarse) and (max-width: 900px) { .rotate-prompt { display: flex; } }
+.rotate-icon { animation: rotateHint 2.4s ease-in-out infinite; }
+@keyframes rotateHint { 0%, 25% { transform: rotate(0deg); } 65%, 100% { transform: rotate(-90deg); } }
+@media (prefers-reduced-motion: reduce) { .rotate-icon { animation: none; } }

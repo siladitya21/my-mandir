@@ -8,6 +8,7 @@ import SoundToggle from './components/SoundToggle'
 import Login from './components/Login'
 import AccountPanel from './components/AccountPanel'
 import AdminPanel from './components/AdminPanel'
+import RotatePrompt from './components/RotatePrompt'
 import { getRole, logout, showMoney } from './engine/account'
 import useMoney from './hooks/useMoney'
 import useRemote from './hooks/useRemote'
@@ -29,6 +30,7 @@ export default function App() {
   if (!role) {
     return (
       <>
+        <RotatePrompt />
         <Login onDone={() => setRole(getRole())} />
         {loading && <DivineLoader onDone={done} />}
       </>
@@ -37,6 +39,7 @@ export default function App() {
 
   return (
     <>
+      <RotatePrompt />
       {view === 'gate' && <Gate onEnter={() => setView('clouds')} />}
       {view === 'clouds' && <Clouds onBack={() => setView('gate')} onNext={toPalace} />}
       {view === 'palace' && <Rajbari onBack={() => setView('gate')} onEnterTemple={() => setView('temple')} />}
