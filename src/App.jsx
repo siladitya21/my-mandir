@@ -45,8 +45,8 @@ export default function App() {
       {settings && role === 'admin' && <AdminPanel onClose={() => setSettings(false)} />}
       {acct && <AccountPanel onClose={() => setAcct(false)} />}
       <SoundToggle />
-      <div className="plaque fixed top-3 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] text-[#ffe9b8]">
-        <span>{role === 'admin' ? 'Admin · অ্যাডমিন' : 'Guest · অতিথি'}</span>
+      <div className="plaque fixed top-3 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] whitespace-nowrap text-[#ffe9b8] max-sm:top-2 max-sm:right-14 max-sm:left-2 max-sm:translate-x-0 max-sm:justify-between max-sm:gap-1.5 max-sm:overflow-x-auto max-sm:px-2.5 max-sm:text-[11.5px]">
+        <span>{role === 'admin' ? 'Admin' : 'Guest'}<span className="max-[430px]:hidden"> · {role === 'admin' ? 'অ্যাডমিন' : 'অতিথি'}</span></span>
         <span className="rounded-full bg-black/30 px-2 py-0.5 text-[#ffd98a]" title="Money in hand · হাতে টাকা">{showMoney(money)}</span>
         {role === 'admin' && <button type="button" onClick={() => setSettings(true)} className="cursor-pointer underline opacity-80 hover:opacity-100">Settings</button>}
         <button type="button" onClick={() => setAcct(true)} className="cursor-pointer underline opacity-80 hover:opacity-100">Account · Bag</button>

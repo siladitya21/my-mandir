@@ -230,7 +230,7 @@ function MantraBook({ god, onClose, onOffer }) {
   const close = () => { stopChant(); onClose() }
   return (
     <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/55 p-3" role="dialog" aria-label={`The mantras of ${god.name}`} onClick={close}>
-      <div className="plaque flex max-h-[86vh] w-[min(94vw,620px)] flex-col rounded-3xl p-4 text-[#ffe9b8]" onClick={(e) => e.stopPropagation()}>
+      <div className="plaque flex max-h-[86dvh] w-[min(94vw,620px)] flex-col rounded-3xl p-4 text-[#ffe9b8]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-start justify-between gap-3">
           <div>
             <h2 className="text-[18px] font-semibold text-[#ffd98a]">{god.script} · {god.name}</h2>
@@ -792,14 +792,14 @@ export default function RoomInside({ god, weather: wx = 'clear', sky, dark, lit,
 
       {pujari === 'dakshina' && !given && <DakshinaAsk onGive={giveDakshina} godId={god.id} />}
       {given && (
-        <div className="plaque pointer-events-none absolute bottom-14 left-1/2 z-30 w-[min(94vw,420px)] -translate-x-1/2 rounded-3xl px-5 py-3 text-center text-[#ffe9b8]">
+        <div className="plaque pointer-events-none absolute bottom-14 left-1/2 z-30 w-[min(94vw,420px)] max-sm:bottom-[5.6rem] -translate-x-1/2 rounded-3xl px-5 py-3 text-center text-[#ffe9b8]">
           <p className="text-[15px]">ধন্যবাদ! দক্ষিণা গ্রহণ করলাম — ₹{given.total}</p>
           <p className="text-[12.5px] opacity-80">Thank you. Dakshina received: ₹{given.total}. Jai {god.name}!</p>
         </div>
       )}
       {pujari === 'ask' && <PujariAsk god={god} onOffer={beginRitual} onCancel={sendAway} />}
       {vow && ['turn', 'pick', 'offer', 'place', 'pickflowers', 'throw', 'return', 'takelamp', 'light', 'aarti', 'putlamp'].includes(pujari) && (
-        <div className="plaque pointer-events-none absolute top-[52px] right-3 z-20 flex w-[min(270px,36vw)] flex-col items-start gap-1 rounded-2xl px-3.5 py-2.5 text-left text-[#ffe9b8]">
+        <div className="plaque pointer-events-none absolute top-[52px] right-3 z-20 flex w-[min(270px,36vw)] max-sm:top-[96px] max-sm:right-2 max-sm:w-[min(260px,64vw)] max-sm:px-3 max-sm:py-2 flex-col items-start gap-1 rounded-2xl px-3.5 py-2.5 text-left text-[#ffe9b8]">
           {(() => {
             const c = HAS_PUJARI.includes(god.id) && ['aarti', 'putlamp'].includes(pujari) ? verse : null
             const who = `${vow.nameBn || vow.name}${vow.gotraBn || vow.gotra ? `, ${vow.gotraBn || vow.gotra} গোত্র` : ''}`
@@ -826,10 +826,10 @@ export default function RoomInside({ god, weather: wx = 'clear', sky, dark, lit,
         <button type="button" onClick={closeUp} aria-label={zoomed ? 'Show the whole hall' : 'Look at the deity closely'} title={zoomed ? 'Whole hall · পুরো কক্ষ' : 'Look at the deity closely · ঠাকুরকে কাছ থেকে দেখুন'} className="cursor-pointer rounded-full bg-white/10 px-2 py-1 text-[11px] leading-tight hover:bg-white/20">{zoomed ? 'Fit' : 'Close-up'}</button>
         <button type="button" onClick={() => zoomBy(1 / 1.6)} disabled={!zoomed} aria-label="Zoom out" title="Zoom out · দূরে" className="size-9 cursor-pointer rounded-full bg-white/10 text-[20px] leading-none hover:bg-white/20 disabled:cursor-default disabled:opacity-45">−</button>
       </div>
-      {flowerNote && <p role="status" className="plaque pointer-events-none absolute inset-x-0 bottom-[6.4rem] mx-auto w-[min(92vw,460px)] rounded-2xl px-3 py-1.5 text-center text-[12px] text-[#ffe9b8]">Offered to {god.name}: {flowerNote}</p>}
-      {!open && HAS_PUJARI.includes(god.id) && <p className="plaque pointer-events-none absolute inset-x-0 bottom-16 mx-auto w-[min(92vw,440px)] rounded-2xl px-3 py-1.5 text-center text-[12px] text-[#ffe9b8]">{PUJA_HOURS_TEXT}</p>}
+      {flowerNote && <p role="status" className="plaque pointer-events-none absolute inset-x-0 bottom-[6.4rem] mx-auto w-[min(92vw,460px)] max-sm:bottom-[8.6rem] rounded-2xl px-3 py-1.5 text-center text-[12px] text-[#ffe9b8]">Offered to {god.name}: {flowerNote}</p>}
+      {!open && HAS_PUJARI.includes(god.id) && <p className="plaque pointer-events-none absolute inset-x-0 bottom-16 mx-auto w-[min(92vw,440px)] max-sm:bottom-[5.6rem] rounded-2xl px-3 py-1.5 text-center text-[12px] text-[#ffe9b8]">{PUJA_HOURS_TEXT}</p>}
       {book && <MantraBook god={god} onClose={() => setBook(false)} onOffer={offerMantra} />}
-      <div className="plaque absolute inset-x-0 bottom-3 mx-auto flex w-fit max-w-[94vw] flex-wrap items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] text-[#ffe9b8]">
+      <div className="plaque absolute inset-x-0 bottom-3 mx-auto flex w-fit max-w-[94vw] flex-wrap items-center justify-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] max-sm:rounded-3xl max-sm:text-[12.5px] text-[#ffe9b8]">
         <button type="button" data-key="red" data-key-label="Flowers · ফুল" onClick={offerFlowers} disabled={offered >= MAX || money < PRICE.flowers} title={offered >= MAX ? 'Today\'s flowers are all offered. The dais is cleared at 9 pm.' : money < PRICE.flowers ? 'Not enough money for flowers · টাকা নেই' : `₹${PRICE.flowers} a time · প্রতিবার ₹${PRICE.flowers}`} className="cursor-pointer rounded-full bg-white/10 px-3 py-1 hover:bg-white/20 disabled:cursor-default disabled:opacity-55">Flowers · ফুল <span className="text-[#ffd98a]">₹{PRICE.flowers}</span> <span className="opacity-70">{MAX === Infinity ? `${offered} · ∞` : `${offered}/${MAX}`}</span></button>
         <button type="button" data-key="green" data-key-label="Dhoop · ধূপ" onClick={() => { if (!dhoop) { if (!canAfford(PRICE.dhoop)) return; spend(PRICE.dhoop) } setDhoop((d) => !d) }} disabled={!dhoop && money < PRICE.dhoop} title={dhoop ? undefined : `₹${PRICE.dhoop} · ধূপ`} aria-pressed={dhoop} className={`cursor-pointer rounded-full px-3 py-1 disabled:cursor-default disabled:opacity-55 ${dhoop ? 'bg-[#a31217]/80' : 'bg-white/10 hover:bg-white/20'}`}>Dhoop · ধূপ {!dhoop && <span className="text-[#ffd98a]">₹{PRICE.dhoop}</span>}</button>
         <button type="button" data-key="yellow" data-key-label="Mantra · মন্ত্র" onClick={() => setBook(true)} className="cursor-pointer rounded-full bg-white/10 px-3 py-1 hover:bg-white/20">Mantra · মন্ত্র</button>

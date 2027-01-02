@@ -162,7 +162,7 @@ export default function AdminPanel({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-[66] flex items-center justify-center bg-black/60 p-3" onClick={onClose}>
-      <div role="dialog" aria-label="Admin settings" onClick={(e) => e.stopPropagation()} className="plaque flex max-h-[92vh] w-[min(96vw,980px)] flex-col overflow-hidden rounded-3xl text-[#ffe9b8]">
+      <div role="dialog" aria-label="Admin settings" onClick={(e) => e.stopPropagation()} className="plaque flex max-h-[92dvh] w-[min(96vw,980px)] flex-col overflow-hidden rounded-3xl text-[#ffe9b8]">
         <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3">
           <h2 className="text-[19px] font-semibold text-[#ffd98a]">
             {god ? (

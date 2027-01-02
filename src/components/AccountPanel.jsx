@@ -11,7 +11,7 @@ export default function AccountPanel({ onClose }) {
   const items = Object.entries(bag.sweets).filter(([, n]) => n > 0)
   return (
     <div className="fixed inset-0 z-[65] flex items-center justify-center bg-black/55 p-4" onClick={onClose}>
-      <div role="dialog" aria-label="My account" onClick={(e) => e.stopPropagation()} className="plaque max-h-[90vh] w-[min(94vw,520px)] overflow-y-auto rounded-3xl px-5 py-5 text-[#ffe9b8]">
+      <div role="dialog" aria-label="My account" onClick={(e) => e.stopPropagation()} className="plaque max-h-[90dvh] w-[min(94vw,520px)] overflow-y-auto rounded-3xl px-5 py-5 text-[#ffe9b8]">
         <div className="flex items-center justify-between">
           <h2 className="text-[20px] font-semibold text-[#ffd98a]">আমার অ্যাকাউন্ট · My account</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="cursor-pointer rounded-full bg-white/10 px-3 py-1 text-[13px] hover:bg-white/20">✕</button>

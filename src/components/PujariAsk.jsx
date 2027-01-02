@@ -65,7 +65,7 @@ export default function PujariAsk({ god, onOffer, onCancel }) {
     <form
       onSubmit={submit}
       aria-label="The pujari asks for your name, gotra and sweets"
-      className="plaque absolute bottom-14 left-1/2 z-30 max-h-[calc(100%-7rem)] w-[min(94vw,640px)] -translate-x-1/2 overflow-y-auto rounded-3xl px-5 py-4 text-[#ffe9b8]"
+      className="plaque absolute bottom-14 left-1/2 z-30 max-h-[calc(100dvh-7rem)] w-[min(94vw,640px)] -translate-x-1/2 overflow-y-auto rounded-3xl px-5 py-4 max-sm:bottom-[5.6rem] max-sm:max-h-[calc(100dvh-12.5rem)] max-sm:px-4 max-sm:py-3 text-[#ffe9b8]"
     >
       <div className="sticky top-0 z-10 -mx-5 -mt-4 mb-2 rounded-t-3xl bg-[#2a1216] px-5 pt-3">
         <PujariCard godId={god.id} />

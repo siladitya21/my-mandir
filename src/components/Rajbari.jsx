@@ -377,15 +377,25 @@ export default function Rajbari({ onBack, onEnterTemple }) {
       moved = 0
       setHint(false)
     }
+    const spread = () => {
+      const [a, b] = [...pts.values()]
+      return Math.hypot(a.x - b.x, a.y - b.y)
+    }
     const move = (e) => {
       const p = pts.get(e.pointerId)
       if (p) {
         const dx = e.clientX - p.x
         const dy = e.clientY - p.y
+        const before = pts.size === 2 ? spread() : 0
         p.x = e.clientX
         p.y = e.clientY
         moved += Math.abs(dx) + Math.abs(dy)
-        if (pts.size === 1 && moved > 4) {
+        if (pts.size === 2 && before > 20) {
+          // two fingers: pinch to zoom the palace
+          cam.k = clampK(cam.k * (spread() / before))
+          Object.assign(tgt, cam)
+          rate = 6
+        } else if (pts.size === 1 && moved > 4) {
           cam.x -= dx / cam.k
           cam.y -= dy / cam.k
           clampPos(cam)
@@ -412,6 +422,13 @@ export default function Rajbari({ onBack, onEnterTemple }) {
         pickRef.current(rooms[Number(e.target.dataset.room) - 1])
       }
     }
+    const wheel = (e) => {
+      // mouse wheel or trackpad: zoom the palace
+      e.preventDefault()
+      rate = 6
+      tgt.k = clampK(tgt.k * Math.exp(-e.deltaY * 0.0015))
+    }
+    svg.addEventListener('wheel', wheel, { passive: false })
     svg.addEventListener('pointerdown', down)
     svg.addEventListener('pointermove', move)
     svg.addEventListener('pointerup', up)
@@ -448,6 +465,7 @@ export default function Rajbari({ onBack, onEnterTemple }) {
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
+      svg.removeEventListener('wheel', wheel)
       svg.removeEventListener('pointerdown', down)
       svg.removeEventListener('pointermove', move)
       svg.removeEventListener('pointerup', up)
@@ -582,20 +600,20 @@ export default function Rajbari({ onBack, onEnterTemple }) {
       
       {door && !inside && <DoorView door={door} god={sanctum?.god} sky={sky} dark={night} lit={isLit(sanctum)} onBack={leaveDoor} onOpen={() => { playDoorOpen(sanctum?.god?.id); setInside(true) }} onKnock={() => playGhanta(0.2, 880, true)} />}
       {door && inside && sanctum?.god && <RoomInside god={sanctum.god} weather={weather} sky={sky} dark={night} lit={isLit(sanctum)} onBell={() => playGhanta(0.2, 760, true)} onBack={() => setInside(false)} />}
-      <button type="button" onClick={inside ? () => setInside(false) : door ? leaveDoor : onBack} className={`${btn} absolute top-3 left-3 z-20`}>
+      <button type="button" onClick={inside ? () => setInside(false) : door ? leaveDoor : onBack} className={`${btn} absolute top-3 left-3 z-20 max-sm:top-[52px] max-sm:left-2 max-sm:px-3 max-sm:text-[12px]`}>
         {inside ? '← Back to the door · দরজায় ফিরুন' : door ? '← Back to the palace · প্রাসাদে ফিরুন' : '← Return to the gate · ফিরে যান'}
       </button>
 
-      <div className="absolute inset-x-3 bottom-3 flex flex-col items-center gap-2">
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col items-center gap-2 max-lg:bottom-16">
         {hint && (
-          <p className="plaque rounded-full px-4 py-1.5 text-center text-[14px] text-[#ffe9b8]">
+          <p className="plaque rounded-full px-4 py-1.5 text-center text-[14px] text-[#ffe9b8] max-sm:rounded-2xl max-sm:px-3 max-sm:text-[12.5px]">
             Drag to move · tap the main door or a window to go in · দরজা বা জানালা ছুঁয়ে ভিতরে যান
           </p>
         )}
       </div>
 
       {isAdmin ? (
-      <div className="plaque absolute top-[52px] left-3 z-20 flex w-[190px] flex-col gap-1 rounded-2xl p-2 text-[13px] text-[#ffe9b8]" role="group" aria-label="Time of day">
+      <div className="plaque absolute top-[52px] left-3 z-20 flex w-[190px] flex-col gap-1 max-sm:top-[96px] max-sm:left-2 max-sm:w-[170px] rounded-2xl p-2 text-[13px] text-[#ffe9b8]" role="group" aria-label="Time of day">
         <p className="px-1 text-[11px] tracking-widest text-mute uppercase">Time of day · সময়</p>
         <button
           type="button"
@@ -670,7 +688,7 @@ export default function Rajbari({ onBack, onEnterTemple }) {
         </div>
       </div>
       ) : (
-        <div className="plaque absolute top-[52px] left-3 z-20 rounded-2xl px-3 py-2 text-[13px] text-[#ffe9b8]" role="status" aria-label="Time and weather now">
+        <div className={`plaque absolute top-[52px] left-3 z-20 rounded-2xl px-3 py-2 text-[13px] text-[#ffe9b8] ${door ? 'max-sm:hidden' : ''} max-sm:top-[96px] max-sm:left-2 max-sm:px-2.5 max-sm:py-1.5 max-sm:text-[12px]`} role="status" aria-label="Time and weather now">
           <p className="text-[11px] tracking-widest text-mute uppercase">Now · এখন</p>
           <p className="font-semibold">{clock(hour)}</p>
           <p className="text-[12px] opacity-85">{(WEATHER.find(([id]) => id === weather) || WEATHER[0])[1]}{localWx ? '' : ' · ~'}</p>
@@ -679,7 +697,7 @@ export default function Rajbari({ onBack, onEnterTemple }) {
 
       {/* inside a room the lamp controls belong to that room alone */}
       {door === 'sanctum' && sanctum && (
-        <div className="plaque absolute right-3 bottom-3 z-20 rounded-2xl px-3 py-2 text-[13px] text-[#ffe9b8]">
+        <div className="plaque pointer-events-none absolute right-3 bottom-3 z-20 rounded-2xl px-3 py-2 text-[13px] text-[#ffe9b8] max-xl:hidden">
           <p>
             This room's lamp · এই কক্ষের প্রদীপ: {isLit(sanctum) ? 'burning · জ্বলছে' : 'out · নেভানো'}
           </p>
@@ -688,13 +706,13 @@ export default function Rajbari({ onBack, onEnterTemple }) {
       )}
 
       {!door && !picked && (
-      <div className="absolute bottom-3 left-3 z-20 flex flex-col items-start gap-2">
+      <div className="absolute bottom-3 left-3 z-20 flex flex-col items-start gap-2 max-sm:left-2">
         {guideOpen && (() => {
           const sanctums = rooms.filter((r) => r.god)
           const cur = sanctums.find((r) => r.id === guideSel) || sanctums[0]
           const n = sanctums.indexOf(cur) + 1
           return (
-            <aside className="plaque max-h-[84vh] w-[min(94vw,580px)] overflow-y-auto rounded-2xl p-3 text-[13px] text-[#ffe9b8]" aria-label="Room guide">
+            <aside className="plaque max-h-[calc(100dvh-8rem)] w-[min(94vw,580px)] overflow-y-auto rounded-2xl p-3 text-[13px] text-[#ffe9b8]" aria-label="Room guide">
               <div className="flex items-start justify-between gap-2">
                 <h2 className="text-[15px] font-semibold text-gold">Palace blueprint · প্রাসাদের নকশা</h2>
                 <button type="button" onClick={() => setGuideOpen(false)} aria-label="Close the guide" className="cursor-pointer rounded-full px-2 text-[16px] leading-none hover:text-gold focus-visible:outline-2 focus-visible:outline-focus">×</button>

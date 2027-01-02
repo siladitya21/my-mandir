@@ -290,7 +290,7 @@ export default function Clouds({ onBack, onNext }) {
         type="button"
         onPointerDown={(e) => e.stopPropagation()}
         onClick={onBack}
-        className="absolute top-3 left-3 z-10 cursor-pointer rounded-full px-3 py-1.5 text-[14px] text-white/80 opacity-60 transition-opacity [text-shadow:0_1px_4px_rgba(0,0,0,.5)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus"
+        className="absolute top-3 left-3 z-10 cursor-pointer rounded-full px-3 py-1.5 text-[14px] max-sm:top-[52px] max-sm:left-2 max-sm:text-[12.5px] text-white/80 opacity-60 transition-opacity [text-shadow:0_1px_4px_rgba(0,0,0,.5)] hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-focus"
       >
         ← Return to the gate · ফিরে যান
       </button>

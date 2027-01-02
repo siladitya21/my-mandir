@@ -32,13 +32,13 @@ export default function PujariCard({ godId }) {
           </div>
         </div>
       </div>
-      <div className="mt-1.5 text-[12px] leading-snug opacity-90">
+      <div className="[@media(max-height:520px)]:hidden mt-1.5 text-[12px] leading-snug opacity-90">
         ভাষা · Languages: {p.languages.map((l) => `${langBn(l)} (${l})`).join(', ')}
       </div>
       <div className="mt-0.5 text-[12px] leading-snug opacity-90">
         এখানে · Here ({label(here.deity)}): {here.pujas.map(label).join(' · ')}
       </div>
-      <details className="mt-1 max-h-28 overflow-y-auto text-[12px] opacity-90">
+      <details className="[@media(max-height:520px)]:hidden mt-1 max-h-28 overflow-y-auto text-[12px] opacity-90">
         <summary className="cursor-pointer text-[#ffd98a]">আরও · More about him</summary>
         {p.pujasPerformed.filter((d) => d !== here).map((d) => (
           <div key={d.deity} className="mt-0.5">{label(d.deity)}: {d.pujas.map(label).join(' · ')}</div>

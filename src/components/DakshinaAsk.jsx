@@ -33,7 +33,7 @@ export default function DakshinaAsk({ onGive, godId }) {
   const money = useMoney()
   const total = 1 + notes.reduce((a, b) => a + b, 0)
   return (
-    <div role="group" aria-label="The pujari asks for dakshina" className="plaque absolute bottom-14 left-1/2 z-30 w-[min(94vw,560px)] -translate-x-1/2 rounded-3xl px-5 py-4 text-[#ffe9b8]">
+    <div role="group" aria-label="The pujari asks for dakshina" className="plaque absolute bottom-14 left-1/2 z-30 max-h-[calc(100dvh-7rem)] w-[min(94vw,560px)] -translate-x-1/2 overflow-y-auto rounded-3xl px-5 py-4 max-sm:bottom-[5.6rem] max-sm:max-h-[calc(100dvh-12.5rem)] max-sm:px-3 max-sm:py-3 text-[#ffe9b8]">
       {godId && <PujariCard godId={godId} />}
       <p className="text-[15px] leading-snug">
         পূজা সম্পন্ন হল। এবার দক্ষিণা দিন।
